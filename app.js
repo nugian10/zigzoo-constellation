@@ -142,60 +142,146 @@ function fmtClock(ms) {
   return pad(h) + ":" + pad(m) + ":" + pad(sec);
 }
 
-/* ---- Golden-angle constellation chart (Fig. 1) ---- */
-(function drawSky() {
-  const svg = document.getElementById("skySvg");
-  if (!svg) return;
-  const NS = "http://www.w3.org/2000/svg";
-  const CX = 200, CY = 200, R = 186;
-  const GOLD = "#d8b36a";
+/* ---- Animated constellation chart (Fig. 1) — a living sky ---- */
+(function animateSky() {
+  var canvas = document.getElementById("skyCanvas");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var CX = 200, CY = 200, R = 186;
+  var GOLD = "#d8b36a";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function el(name, attrs) {
-    const n = document.createElementNS(NS, name);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    svg.appendChild(n);
-    return n;
-  }
-
-  // Outer rings + radial spokes, like a star chart plate.
-  [R, R * 0.72, R * 0.44].forEach(function (r) {
-    el("circle", { cx: CX, cy: CY, r: r, fill: "none", stroke: GOLD, "stroke-opacity": 0.45, "stroke-width": 1 });
-  });
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6;
-    el("line", {
-      x1: CX + Math.cos(a) * R * 0.44, y1: CY + Math.sin(a) * R * 0.44,
-      x2: CX + Math.cos(a) * R, y2: CY + Math.sin(a) * R,
-      stroke: GOLD, "stroke-opacity": 0.28, "stroke-width": 1
-    });
-  }
+  // 2x backing store for crisp lines on retina; draw in a 400x400 space.
+  var SCALE = 2;
+  canvas.width = 400 * SCALE;
+  canvas.height = 400 * SCALE;
+  ctx.scale(SCALE, SCALE);
 
   // Stars placed by the golden angle (137.508°), phyllotaxis pattern.
-  const golden = 137.508 * (Math.PI / 180);
-  const pts = [];
-  const N = 26;
-  for (let i = 0; i < N; i++) {
-    const r = Math.sqrt((i + 0.5) / N) * R * 0.92;
-    const a = i * golden;
-    pts.push([CX + Math.cos(a) * r, CY + Math.sin(a) * r]);
+  var golden = 137.508 * (Math.PI / 180);
+  var stars = [];
+  var N = 26;
+  for (var i = 0; i < N; i++) {
+    var r = Math.sqrt((i + 0.5) / N) * R * 0.92;
+    var a = i * golden;
+    stars.push({
+      hx: CX + Math.cos(a) * r, hy: CY + Math.sin(a) * r,
+      x: 0, y: 0,
+      big: i < 14,
+      drift: 3 + Math.random() * 5,          // px of gentle wander around home
+      speed: 0.0003 + Math.random() * 0.0006,
+      phase: Math.random() * Math.PI * 2,
+      twSpeed: 0.001 + Math.random() * 0.002,
+      twPhase: Math.random() * Math.PI * 2
+    });
   }
 
-  // Connect a subset into one constellation figure.
-  const path = pts.slice(0, 14).map(function (p, i) {
-    return (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1);
-  }).join(" ");
-  el("path", { d: path, fill: "none", stroke: GOLD, "stroke-opacity": 0.85, "stroke-width": 1.2 });
+  var meteor = null;
+  var nextMeteor = 4000 + Math.random() * 5000;
 
-  // Stars themselves.
-  pts.forEach(function (p, i) {
-    const big = i < 14;
-    el("circle", {
-      cx: p[0].toFixed(1), cy: p[1].toFixed(1),
-      r: big ? 3.4 : 1.8,
-      fill: big ? "#f2e3b3" : GOLD,
-      "fill-opacity": big ? 1 : 0.8
+  function draw(now) {
+    ctx.clearRect(0, 0, 400, 400);
+
+    // Outer rings + radial spokes, like a star chart plate.
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 1;
+    [R, R * 0.72, R * 0.44].forEach(function (rr) {
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath(); ctx.arc(CX, CY, rr, 0, Math.PI * 2); ctx.stroke();
     });
+    ctx.globalAlpha = 0.28;
+    for (var k = 0; k < 12; k++) {
+      var sa = (k * Math.PI) / 6;
+      ctx.beginPath();
+      ctx.moveTo(CX + Math.cos(sa) * R * 0.44, CY + Math.sin(sa) * R * 0.44);
+      ctx.lineTo(CX + Math.cos(sa) * R, CY + Math.sin(sa) * R);
+      ctx.stroke();
+    }
+
+    // Stars drift gently around their home positions.
+    stars.forEach(function (s) {
+      s.x = s.hx + Math.sin(now * s.speed + s.phase) * s.drift;
+      s.y = s.hy + Math.cos(now * s.speed * 0.9 + s.phase) * s.drift;
+    });
+
+    // Faint links between nearby stars — the web that moves.
+    for (var i = 0; i < stars.length; i++) {
+      for (var j = i + 1; j < stars.length; j++) {
+        var dx = stars[i].x - stars[j].x, dy = stars[i].y - stars[j].y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 78) {
+          ctx.globalAlpha = (1 - d / 78) * 0.35;
+          ctx.strokeStyle = GOLD; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(stars[i].x, stars[i].y); ctx.lineTo(stars[j].x, stars[j].y); ctx.stroke();
+        }
+      }
+    }
+
+    // Constellation path through the first 14 stars.
+    ctx.globalAlpha = 0.85; ctx.strokeStyle = GOLD; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    stars.slice(0, 14).forEach(function (s, idx) {
+      if (idx === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y);
+    });
+    ctx.stroke();
+
+    // Stars themselves, twinkling.
+    stars.forEach(function (s) {
+      var tw = 0.65 + 0.35 * Math.sin(now * s.twSpeed + s.twPhase);
+      ctx.globalAlpha = s.big ? tw : tw * 0.8;
+      ctx.fillStyle = s.big ? "#f2e3b3" : GOLD;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.big ? 3.4 : 1.8, 0, Math.PI * 2); ctx.fill();
+      if (s.big) {
+        ctx.globalAlpha = tw * 0.18;
+        ctx.beginPath(); ctx.arc(s.x, s.y, 7, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    ctx.globalAlpha = 1;
+
+    // Occasional shooting star.
+    if (meteor) {
+      var p = (now - meteor.t0) / 900;
+      if (p >= 1) { meteor = null; }
+      else {
+        var mx = meteor.x0 + meteor.vx * p, my = meteor.y0 + meteor.vy * p;
+        var fade = p < 0.2 ? p / 0.2 : 1 - (p - 0.2) / 0.8;
+        var grad = ctx.createLinearGradient(mx, my, mx - meteor.vx * 0.12, my - meteor.vy * 0.12);
+        grad.addColorStop(0, "rgba(242,227,179," + (0.9 * fade) + ")");
+        grad.addColorStop(1, "rgba(216,179,106,0)");
+        ctx.strokeStyle = grad; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx - meteor.vx * 0.12, my - meteor.vy * 0.12); ctx.stroke();
+      }
+    }
+  }
+
+  var running = false, raf = null;
+  function frame(now) {
+    if (!running) return;
+    if (now >= nextMeteor && !meteor) {
+      var ang = Math.PI * (0.15 + Math.random() * 0.2);
+      meteor = { x0: 60 + Math.random() * 120, y0: 40 + Math.random() * 60,
+        vx: Math.cos(ang) * 320, vy: Math.sin(ang) * 320, t0: now };
+      nextMeteor = now + 6000 + Math.random() * 6000;
+    }
+    draw(now);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running) return;
+    running = true;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+  }
+
+  // Reduced motion: one still frame, no loop. Hidden tab: pause.
+  if (reduced) { draw(0); return; }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop(); else start();
   });
+  start();
 })();
 
 /* ---- Live countdown to the next daily seal (09:00 UTC) ---- */

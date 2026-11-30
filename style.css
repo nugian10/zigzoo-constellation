@@ -185,7 +185,8 @@ h1 {
 
 .sky-chart { margin: 0 0 8px; }
 
-.sky-chart svg {
+.sky-chart svg,
+.sky-chart canvas {
   display: block;
   width: 100%;
   max-width: 420px;
