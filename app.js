@@ -21,13 +21,13 @@
   });
 })();
 
-/* ---- CONFIG: vault + Star NFT live; token + pass pending ---- */
+/* ---- CONFIG: vault + Star NFT + token live; pass pending ---- */
 const CONFIG = {
   chainId: 56, // BNB Chain
   rpcUrl: "https://bsc-dataseed.bnbchain.org",
   contracts: {
     nft: "0xa02E4aD55053d840c0fBc98A65133f0077da7196",   // Star NFT (ERC-721)
-    token: null, // $ZGZCON
+    token: "0xCb3d6ae1317d2E7659baEd6419E5Dfb86d729175", // $ZGZCON
     pass: null,  // Sky Pass
     vault: "0x06Dd7333207Ad9F879eF9d405AfEE02641Ede688"  // Project vault (owner + revenue)
   },
