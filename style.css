@@ -555,3 +555,296 @@ h1 {
   .concepts { grid-template-columns: repeat(3, 1fr); }
   .hero { padding-top: 56px; }
 }
+
+/* ---------- Skill file link (mint panel) ---------- */
+
+.skill-link {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+
+/* ---------- Claim section ---------- */
+
+.subhead {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  margin: 32px 0 12px;
+}
+
+.subhead:first-of-type { margin-top: 28px; }
+
+/* Claim clock */
+.claim-clock {
+  border: 1px solid var(--gold-faint);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 6px 18px;
+  margin: 0 0 8px;
+}
+
+.clock-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.clock-row:first-child { border-top: none; }
+
+.clock-label {
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.clock-value {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Claim status block */
+.claim-status { margin: 4px 0 0; }
+
+.stamp {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.stamp-claimable { background: rgba(216, 179, 106, 0.18); color: var(--gold); border: 1px solid var(--gold); }
+.stamp-not-mature { background: rgba(167, 174, 194, 0.12); color: var(--muted); border: 1px solid var(--muted-2); }
+.stamp-claimed { background: rgba(125, 134, 160, 0.12); color: var(--muted-2); border: 1px solid var(--muted-2); }
+.stamp-expired { background: rgba(200, 90, 90, 0.14); color: #e0a0a0; border: 1px solid rgba(200, 90, 90, 0.6); }
+
+.claim-rows { margin: 0; display: grid; gap: 8px; }
+
+.claim-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.claim-rows > div:first-child { border-top: none; }
+
+.claim-rows dt { color: var(--muted); }
+.claim-rows dd { margin: 0; text-align: right; }
+
+.claim-status-note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+
+.lookup-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.lookup-row:first-of-type { border-top: none; }
+
+.lookup-row .stamp { margin-bottom: 0; font-size: 12px; padding: 3px 8px; }
+
+/* Tier table */
+.tier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.tier-table th,
+.tier-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tier-table th {
+  font-family: var(--serif);
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.tier-table td:last-child { color: var(--ink); font-weight: 600; }
+
+/* Ledger */
+.ledger-grid {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ledger-grid > div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: rgba(13, 21, 38, 0.55);
+}
+
+.ledger-grid dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ledger-grid dd {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+/* ---------- Live feed list ---------- */
+
+.feed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.feed-item {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: rgba(13, 21, 38, 0.55);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.feed-item strong { color: var(--ink); }
+
+.feed-star { color: var(--gold); }
+
+/* ---------- Sky Pass page ---------- */
+
+.pass-card {
+  background: var(--panel);
+  border: 1px solid var(--gold-faint);
+  border-radius: 10px;
+  padding: 26px 22px;
+  box-shadow: 0 0 0 6px rgba(216, 179, 106, 0.06), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.pass-card h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold);
+  margin: 0 0 14px;
+}
+
+.wallet-status {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.pass-counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.pass-counts > div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.pass-counts dt { font-size: 13px; color: var(--muted); }
+.pass-counts dd {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pass-actions { display: grid; gap: 10px; }
+
+.btn-outline {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.btn-outline:hover { background: rgba(216, 179, 106, 0.1); }
+
+.pass-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 18px 0 0;
+}
+
+.pass-status {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  display: none;
+}
+
+.pass-status.show { display: block; background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); }
+
+/* ---------- Footer navigation ---------- */
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin: 0 0 22px;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+.footer-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.footer-nav a:hover { color: var(--gold); opacity: 1; }

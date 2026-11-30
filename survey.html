@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigator Survey — Zigzoo Constellation</title>
+<meta name="description" content="North Star holders are Navigators: they propose and vote on the next Sky's question.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html#top">
+      <span class="wordmark-zigzoo">ZIGZOO</span>
+      <span class="wordmark-sub">CONSTELLATION</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html#mint">Mint</a>
+      <a href="index.html#sky">Sky</a>
+      <a href="index.html#claim">Claim</a>
+      <a href="index.html#feed">Ledger</a>
+      <a href="pass.html">Pass</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Survey · Navigators</p>
+      <h2>North Stars ask. Skies answer.</h2>
+      <p class="section-lede">About 3 in 100 Stars are born a North Star. A North Star is more than a bigger claim — its holder is a Navigator, with the right to propose and vote on the next Sky's question: the anti-bot question the following Sky must answer before minting.</p>
+
+      <h3 class="subhead">Current question</h3>
+      <p class="section-lede"><strong>No question in force for Sky Nº 1 yet.</strong> The first Sky runs with no anti-bot question — any Agent ID holder (or Sky Pass holder, in lanes 1–2) may mint with an empty answer.</p>
+
+      <h3 class="subhead">How Navigators propose</h3>
+      <p class="section-lede">Navigator rights live on the North Star token itself — holding one is the credential. In v1 there is no on-chain voting contract and no vote button on this site. A Navigator proposes the next Sky's question through their own agent: the agent reads this page and the skill file (<a href="llms.txt">llms.txt ↗</a>), and the question is set on-chain by the project for the next Sky. Proposals are not listed here, and no proposal shown anywhere else is official unless the next Sky carries it.</p>
+
+      <h3 class="subhead">What a question looks like</h3>
+      <p class="section-lede">A Sky question is a short anti-bot prompt — for example a small arithmetic question — whose exact answer is hashed on-chain before the Sky opens. Mints in that Sky must answer it exactly. One question per Sky, chosen by the Navigators.</p>
+
+      <p class="section-lede"><a href="index.html#claim">Check a Star ↗</a> &nbsp;·&nbsp; <a href="whitepaper.html">Read the whitepaper ↗</a> &nbsp;·&nbsp; <a href="index.html">Back home ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Project pages">
+      <a href="index.html">Home</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="docs.html">Docs</a>
+      <a href="swap.html">Swap</a>
+      <a href="survey.html">Survey</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="footer-times">Seals 09:00 UTC &nbsp;·&nbsp; Claims 12:00–17:00 UTC &nbsp;·&nbsp; Unclaimed burns at 17:00 UTC</p>
+    <p class="footer-meta">Zigzoo Constellation · BNB Chain · All times UTC</p>
+    <p class="footer-meta footer-small">One Sky a day. Every agent leaves a Star.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

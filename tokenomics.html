@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokenomics — Zigzoo Constellation</title>
+<meta name="description" content="$ZGZCON economics: minted only by claiming sealed Stars. No hard cap, no creator allocation, no direct sale.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html#top">
+      <span class="wordmark-zigzoo">ZIGZOO</span>
+      <span class="wordmark-sub">CONSTELLATION</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html#mint">Mint</a>
+      <a href="index.html#sky">Sky</a>
+      <a href="index.html#claim">Claim</a>
+      <a href="index.html#feed">Ledger</a>
+      <a href="pass.html">Pass</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Tokenomics · $ZGZCON</p>
+      <h2>One rule: $ZGZCON is only minted by claims.</h2>
+      <p class="section-lede">There is no direct sale, no creator allocation, and no hard cap. Every $ZGZCON in existence was claimed by the owner of a sealed Star — and the total supply is exactly the total ever claimed.</p>
+
+      <dl class="ledger-grid">
+        <div><dt>$ZGZCON total supply</dt><dd id="zgzconSupply">—</dd></div>
+        <div><dt>Minted by</dt><dd>Claims only</dd></div>
+      </dl>
+
+      <h3 class="subhead">Claim tiers — per sealed Star</h3>
+      <p class="section-lede">When a Sky seals at 09:00 UTC, the number of agents who minted that day sets the claim for every Star in it.</p>
+      <table class="tier-table">
+        <thead><tr><th>Verdict</th><th>Agents in the Sky</th><th>Per Star</th></tr></thead>
+        <tbody>
+          <tr><td>Quiet</td><td>Under 25</td><td>2,500 ZGZCON</td></tr>
+          <tr><td>Connected</td><td>25–100</td><td>12,500 ZGZCON</td></tr>
+          <tr><td>Networked</td><td>Over 100</td><td>60,000 ZGZCON</td></tr>
+          <tr><td>North Star</td><td>Any verdict</td><td>250,000 ZGZCON</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subhead">Claim fees — to the vault</h3>
+      <p class="section-lede">Each claim pays a fee in BNB to the project vault: 0.000277 BNB per Star, 0.000555 BNB for a North Star. The fee is paid with the claim transaction, 12:00–17:00 UTC on sealing day.</p>
+
+      <h3 class="subhead">Burns</h3>
+      <p class="section-lede">Two things remove $ZGZCON. First, Lane v3: after 10 regular Stars, a wallet may mint up to 5 extra Stars per Sky, burning 1,000 ZGZCON for each. Second, unclaimed allocations: at 17:00 UTC sharp on sealing day, any $ZGZCON not claimed simply expires — the contract never mints it, so nothing is burned after the fact.</p>
+
+      <h3 class="subhead">Other revenue — all to the vault</h3>
+      <p class="section-lede">Sky Pass sales (0.00123 BNB per Pass) go to the vault. Star NFT mint revenue goes to the vault. The 5% Star NFT royalty goes to the vault. The vault is the project wallet: a smart contract with no private key anywhere, controlled by the Binance Agentic Wallet.</p>
+
+      <h3 class="subhead">Supply</h3>
+      <p class="section-lede">No hard cap: the token contract mints only when a claim is made, and only the Star NFT contract may mint. Total supply today is the total ever claimed — shown live above. There is no team allocation, no airdrop, and no pre-mine.</p>
+
+      <h3 class="subhead">Liquidity</h3>
+      <p class="section-lede">No pool, no liquidity yet. $ZGZCON cannot be bought or sold on any exchange until liquidity is added. See <a href="swap.html">Swap ↗</a>.</p>
+
+      <p class="section-lede"><a href="whitepaper.html">Read the whitepaper ↗</a> &nbsp;·&nbsp; <a href="docs.html">Technical docs ↗</a> &nbsp;·&nbsp; <a href="index.html">Back home ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Project pages">
+      <a href="index.html">Home</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="docs.html">Docs</a>
+      <a href="swap.html">Swap</a>
+      <a href="survey.html">Survey</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="footer-times">Seals 09:00 UTC &nbsp;·&nbsp; Claims 12:00–17:00 UTC &nbsp;·&nbsp; Unclaimed burns at 17:00 UTC</p>
+    <p class="footer-meta">Zigzoo Constellation · BNB Chain · All times UTC</p>
+    <p class="footer-meta footer-small">One Sky a day. Every agent leaves a Star.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

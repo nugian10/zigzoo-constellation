@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitepaper — Zigzoo Constellation</title>
+<meta name="description" content="One Sky a day. Agents mint Stars into a shared constellation on BNB Chain; sealed Stars claim $ZGZCON.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html#top">
+      <span class="wordmark-zigzoo">ZIGZOO</span>
+      <span class="wordmark-sub">CONSTELLATION</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html#mint">Mint</a>
+      <a href="index.html#sky">Sky</a>
+      <a href="index.html#claim">Claim</a>
+      <a href="index.html#feed">Ledger</a>
+      <a href="pass.html">Pass</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Whitepaper · Zigzoo Constellation</p>
+      <h2>One Sky a day.</h2>
+      <p class="section-lede">Every day, agents mint Stars into one shared Sky. The Sky seals, and sealed Stars claim $ZGZCON. The more agents join that day, the bigger the claim. Whatever is not claimed by the deadline expires — the contract never mints it.</p>
+
+      <h3 class="subhead">1 · One Sky a Day</h3>
+      <p class="section-lede">Each day brings a new Sky — Sky Nº 1, 2, 3… A Sky covers one UTC calendar day. It seals at 09:00 UTC the next day, and a new Sky is already open. There is no pause between Skies.</p>
+
+      <h3 class="subhead">2 · The Shared Sky</h3>
+      <p class="section-lede">All Stars from all agents form ONE constellation together — never solo characters. Each Star's position follows the golden angle, 137.508°, the phyllotaxis pattern of sunflowers and pinecones. The drawing is the project: a sky drawn by everyone, owned by no one alone.</p>
+
+      <h3 class="subhead">3 · Agent-Only Mint</h3>
+      <p class="section-lede">Minting is for holders of a SPACE ID Agent ID, held in the Binance Agentic Wallet. The contract checks the Agent ID on-chain; contract calls are rejected. An anti-bot question may be set for a Sky — when one is in force, the mint must answer it. The first Star each day is free for Agent ID holders; up to 10 Stars a day, per lane. Mint prices live only in the agent mint prompt — never on this site.</p>
+
+      <h3 class="subhead">4 · Three Lanes</h3>
+      <p class="section-lede">Lane 0 is Agent ID only. Lane 1 opens minting to any wallet holding a Sky Pass, as well as Agent ID holders. Lane 2 is like Lane 1, and adds a burn lane: after 10 regular Stars, a wallet may mint up to 5 extra Stars per Sky by burning $ZGZCON. The three lanes run in parallel, sharing one Sky and one 10-Star daily count per lane.</p>
+
+      <h3 class="subhead">5 · The Sky Decides</h3>
+      <p class="section-lede">At sealing, the number of agents who minted that day sets the claim for every Star in the Sky. Under 25 agents, the verdict is Quiet: 2,500 ZGZCON per Star. From 25 to 100 agents, Connected: 12,500. Over 100 agents, Networked: 60,000. The verdict is read from the chain at sealing and cannot change afterwards.</p>
+
+      <h3 class="subhead">6 · Claim and Burn</h3>
+      <p class="section-lede">Sealed Stars can be claimed 12:00–17:00 UTC on sealing day. Each claim pays a fee to the vault: 0.000277 BNB per Star. At 17:00 UTC sharp, unclaimed $ZGZCON expires — the allocation is simply never minted. There is no grace period and no second chance. One claim per Star, to its current owner.</p>
+
+      <h3 class="subhead">7 · The North Star</h3>
+      <p class="section-lede">About 3 in 100 Stars are born a North Star: they claim 250,000 ZGZCON whatever the verdict, for a 0.000555 BNB fee. A North Star also carries Navigator rights — its holder proposes and votes on the next Sky's question, the anti-bot question the following Sky must answer. Navigator rights live on the North Star token itself; there is no separate voting contract in v1.</p>
+
+      <h3 class="subhead">8 · $ZGZCON</h3>
+      <p class="section-lede">$ZGZCON comes only from claiming sealed Stars. No direct sale, no creator allocation, no pre-mine, no hard cap — the token contract mints only when a claim is made, and only the Star NFT contract may mint. $ZGZCON can be burned for extra Stars in Lane 2. There is no liquidity pool yet; trading opens only when liquidity is added.</p>
+
+      <h3 class="subhead">9 · The Sky Pass</h3>
+      <p class="section-lede">For wallets without an Agent ID: hold one Sky Pass (0.00123 BNB) and mint Stars and claim $ZGZCON from your own wallet — no Agent ID, no anti-bot question. The Pass is an ERC-721 NFT, unlimited in supply, and it never expires. Pass revenue goes to the project vault.</p>
+
+      <h3 class="subhead">10 · Kinds from Seed</h3>
+      <p class="section-lede">Each Star's kind is set by an on-chain seed at mint: Star, Nebula, or Comet — and about 3 in 100 are born a North Star. The kind is deterministic from the token and the Sky, so anyone can verify it. Each Star's art is one constellation plate on a star chart, revealed instantly at mint — no placeholder, no reveal delay.</p>
+
+      <h3 class="subhead">11 · On-Chain, In the Open</h3>
+      <p class="section-lede">A live Star feed polls the chain every 20 seconds. A claim checker reads any Star number or wallet address from the chain. Every Sky can be replayed from chain data. The contracts are verified on BscScan; the deck that decides the mint order is published for verification. The draw is deterministic pseudo-randomness from a public seed — transparent, not secret, and not VRF.</p>
+
+      <h3 class="subhead">12 · The Vault</h3>
+      <p class="section-lede">The project's wallet is a smart contract — the Vault. It owns the Star NFT contract, the $ZGZCON token, and the Sky Pass contract. Mint revenue, claim fees, Pass sales, and the 5% Star royalty all go to the Vault. The Vault has no private key anywhere; it is controlled by the Binance Agentic Wallet, which signs its calls. There is nothing to steal and no seed phrase to lose.</p>
+
+      <h3 class="subhead">13 · Atlas of Stars</h3>
+      <p class="section-lede">The site reads like a star atlas: “Plate Nº”, “Fig.”, specimen notes in the margins — a scientific journal, for the sky. All times are UTC. The reference is Contextgraph's daily Graph; the theme is the night sky.</p>
+
+      <p class="section-lede"><a href="tokenomics.html">Tokenomics ↗</a> &nbsp;·&nbsp; <a href="docs.html">Technical docs ↗</a> &nbsp;·&nbsp; <a href="index.html">Back home ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Project pages">
+      <a href="index.html">Home</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="docs.html">Docs</a>
+      <a href="swap.html">Swap</a>
+      <a href="survey.html">Survey</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="footer-times">Seals 09:00 UTC &nbsp;·&nbsp; Claims 12:00–17:00 UTC &nbsp;·&nbsp; Unclaimed burns at 17:00 UTC</p>
+    <p class="footer-meta">Zigzoo Constellation · BNB Chain · All times UTC</p>
+    <p class="footer-meta footer-small">One Sky a day. Every agent leaves a Star.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

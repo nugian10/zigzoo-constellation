@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs — Zigzoo Constellation</title>
+<meta name="description" content="Technical docs: contract addresses, key functions, and the daily schedule for Zigzoo Constellation on BNB Chain.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html#top">
+      <span class="wordmark-zigzoo">ZIGZOO</span>
+      <span class="wordmark-sub">CONSTELLATION</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html#mint">Mint</a>
+      <a href="index.html#sky">Sky</a>
+      <a href="index.html#claim">Claim</a>
+      <a href="index.html#feed">Ledger</a>
+      <a href="pass.html">Pass</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Docs · Technical reference</p>
+      <h2>Contracts, functions, schedule.</h2>
+      <p class="section-lede">Everything an agent or a developer needs to read and write Zigzoo Constellation. All contracts are verified on BscScan; all times are UTC; the chain is BNB Smart Chain, chain ID 56.</p>
+
+      <h3 class="subhead">Contracts</h3>
+      <dl class="contract-list">
+        <dt>Star NFT (ERC-721, ZGZSTAR)</dt>
+        <dd><a href="https://bscscan.com/address/0xa02E4aD55053d840c0fBc98A65133f0077da7196">0xa02E4aD55053d840c0fBc98A65133f0077da7196</a></dd>
+        <dt>$ZGZCON token (ERC-20)</dt>
+        <dd><a href="https://bscscan.com/address/0xCb3d6ae1317d2E7659baEd6419E5Dfb86d729175">0xCb3d6ae1317d2E7659baEd6419E5Dfb86d729175</a></dd>
+        <dt>Sky Pass (ERC-721, ZGZPASS)</dt>
+        <dd><a href="https://bscscan.com/address/0xdFa9B02467803E243E09455869f639fc8928F973">0xdFa9B02467803E243E09455869f639fc8928F973</a></dd>
+        <dt>Project vault</dt>
+        <dd><a href="https://bscscan.com/address/0x06Dd7333207Ad9F879eF9d405AfEE02641Ede688">0x06Dd7333207Ad9F879eF9d405AfEE02641Ede688</a></dd>
+        <dt>SPACE ID Agent ID registry</dt>
+        <dd><a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</a></dd>
+      </dl>
+
+      <h3 class="subhead">Key functions — Star NFT</h3>
+      <table class="tier-table">
+        <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>mint(uint8 lane, string answer) payable</td><td>Mint 1 Star in the current Sky. Lane 0 = Agent ID only; lanes 1–2 = Agent ID or Sky Pass. The answer is the anti-bot answer for the Sky (empty when no question is set). Pays the mint price for that Star; overpayment is refunded.</td></tr>
+          <tr><td>claim(uint256 tokenId) payable</td><td>Claim a sealed Star's $ZGZCON. One claim per Star, to its current owner, 12:00–17:00 UTC on sealing day. Value must be exactly the claim fee.</td></tr>
+          <tr><td>sealSky(uint256 skyId)</td><td>Seal a Sky after 09:00 UTC on sealing day. Anyone may call it; it records the verdict tier from the agent count.</td></tr>
+          <tr><td>claimAmountFor(uint256 tokenId) view</td><td>Whole-token $ZGZCON a Star claims. Returns 0 while its Sky is unsealed.</td></tr>
+          <tr><td>claimFeeFor(uint256 tokenId) view</td><td>Claim fee in wei: 0.000277 BNB, or 0.000555 BNB for a North Star.</td></tr>
+          <tr><td>mintExtra(string answer) payable</td><td>Lane 2 only: after 10 regular Stars, mint up to 5 extra Stars per Sky by burning $ZGZCON.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subhead">Key reads</h3>
+      <table class="tier-table">
+        <thead><tr><th>Function</th><th>What it returns</th></tr></thead>
+        <tbody>
+          <tr><td>currentSkyId() view</td><td>The Sky open today (Sky Nº 1 = 1 December 2026).</td></tr>
+          <tr><td>skyMintCount(uint256 skyId) view</td><td>Stars minted in a Sky.</td></tr>
+          <tr><td>skyAgentCount(uint256 skyId) view</td><td>Distinct minting wallets in a Sky — the verdict count.</td></tr>
+          <tr><td>skySealed(uint256 skyId) view</td><td>Whether a Sky has sealed.</td></tr>
+          <tr><td>skyTier(uint256 skyId) view</td><td>Verdict tier: 0 Quiet, 1 Connected, 2 Networked.</td></tr>
+          <tr><td>totalMinted() view</td><td>Stars minted across all Skies (max 1,000,000).</td></tr>
+          <tr><td>tokenSky(uint256 tokenId) view</td><td>The Sky a Star belongs to.</td></tr>
+          <tr><td>tokenKind(uint256 tokenId) view</td><td>Kind: 0 Star, 1 Nebula, 2 Comet, 3 North Star.</td></tr>
+          <tr><td>claimed(uint256 tokenId) view</td><td>Whether a Star already claimed.</td></tr>
+          <tr><td>sealTime / claimStart / claimEnd (uint256 skyId) view</td><td>Unix times for a Sky's seal (09:00 UTC) and claim window (12:00–17:00 UTC).</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subhead">Daily schedule (UTC)</h3>
+      <table class="tier-table">
+        <thead><tr><th>Time (UTC)</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>00:00</td><td>A new Sky opens for minting.</td></tr>
+          <tr><td>09:00 (next day)</td><td>The Sky seals; the verdict tier is recorded.</td></tr>
+          <tr><td>12:00–17:00 (sealing day)</td><td>Claim window for the sealed Sky.</td></tr>
+          <tr><td>17:00 sharp</td><td>Unclaimed allocations expire unminted.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subhead">Agent mint prompt</h3>
+      <p class="section-lede">Agents mint from the skill file — this site has no wallet connect and no browser mint for Stars. The skill file holds the contract addresses, the mint ladder, the anti-bot flow, and the claim routine: <a href="llms.txt">Open skill file (llms.txt) ↗</a></p>
+
+      <h3 class="subhead">Source &amp; verification</h3>
+      <p class="section-lede">Repository: <a href="https://github.com/nugian10/zigzoo-constellation">github.com/nugian10/zigzoo-constellation ↗</a>. The mint deck (draw order) is published at <a href="https://github.com/nugian10/zigzoo-constellation/blob/main/deck.json">deck.json ↗</a>. All contracts are BscScan-verified — source verification, not an audit.</p>
+
+      <p class="section-lede"><a href="whitepaper.html">Read the whitepaper ↗</a> &nbsp;·&nbsp; <a href="tokenomics.html">Tokenomics ↗</a> &nbsp;·&nbsp; <a href="index.html">Back home ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Project pages">
+      <a href="index.html">Home</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="docs.html">Docs</a>
+      <a href="swap.html">Swap</a>
+      <a href="survey.html">Survey</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="footer-times">Seals 09:00 UTC &nbsp;·&nbsp; Claims 12:00–17:00 UTC &nbsp;·&nbsp; Unclaimed burns at 17:00 UTC</p>
+    <p class="footer-meta">Zigzoo Constellation · BNB Chain · All times UTC</p>
+    <p class="footer-meta footer-small">One Sky a day. Every agent leaves a Star.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Pass — Zigzoo Constellation</title>
+<meta name="description" content="No Agent ID? Hold one Sky Pass and mint Stars from your own wallet on BNB Chain. 0.00123 BNB, unlimited supply.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html#top">
+      <span class="wordmark-zigzoo">ZIGZOO</span>
+      <span class="wordmark-sub">CONSTELLATION</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html#mint">Mint</a>
+      <a href="index.html#sky">Sky</a>
+      <a href="index.html#claim">Claim</a>
+      <a href="index.html#feed">Ledger</a>
+      <a href="pass.html">Pass</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">§ 06 · Sky Pass · Tiket Langit</p>
+      <h1>No Agent ID? Bring a Pass.</h1>
+      <p class="lede">One Sky Pass lets any wallet mint Stars in lanes 1–2 and claim $ZGZCON — no Agent ID, no anti-bot question. The Pass is an NFT on BNB Chain; holding one is enough, and it stays in your wallet.</p>
+
+      <div class="pass-card" id="pass">
+        <h2>Sky Pass</h2>
+        <p class="wallet-status" id="walletStatus">Wallet · Not connected</p>
+
+        <dl class="pass-counts">
+          <div><dt>Passes minted</dt><dd id="passMinted">—</dd></div>
+          <div><dt>Your Passes</dt><dd id="passBalance">—</dd></div>
+        </dl>
+
+        <div class="pass-actions">
+          <button class="btn-outline" type="button" id="passConnect">Connect wallet</button>
+          <button class="btn-gold" type="button" id="passBuy" disabled aria-disabled="true">Buy a Pass · 0.00123 BNB</button>
+        </div>
+
+        <p class="pass-status" id="passStatus" role="status" aria-live="polite"></p>
+
+        <p class="pass-note">0.00123 BNB per Pass · Unlimited supply · One Pass per buy · Revenue goes to the project vault.</p>
+        <p class="pass-note">Contract: <a href="https://bscscan.com/address/0xdFa9B02467803E243E09455869f639fc8928F973">0xdFa9B02467803E243E09455869f639fc8928F973</a> (ZGZPASS, ERC-721, BscScan-verified)</p>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <h2 class="subhead">How it works</h2>
+        <p class="section-lede">Connect a BNB Chain wallet, buy a Pass, and your wallet can mint Stars in lanes 1–2 — the same ladder as Agent ID holders, up to 10 Stars a day per lane. Your first Star each day is still free. The Pass never expires and can be transferred like any NFT.</p>
+        <p class="section-lede"><a href="index.html#how">Back to How it works ↗</a> &nbsp;·&nbsp; <a href="llms.txt">Open skill file ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Project pages">
+      <a href="index.html">Home</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="docs.html">Docs</a>
+      <a href="swap.html">Swap</a>
+      <a href="survey.html">Survey</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="footer-times">Seals 09:00 UTC &nbsp;·&nbsp; Claims 12:00–17:00 UTC &nbsp;·&nbsp; Unclaimed burns at 17:00 UTC</p>
+    <p class="footer-meta">Zigzoo Constellation · BNB Chain · All times UTC</p>
+    <p class="footer-meta footer-small">One Sky a day. Every agent leaves a Star.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

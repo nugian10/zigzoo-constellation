@@ -23,7 +23,10 @@
       <a href="#sky">Sky</a>
       <a href="#claim">Claim</a>
       <a href="#feed">Ledger</a>
-      <a href="#how">Pass</a>
+      <a href="pass.html">Pass</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
     </nav>
   </div>
 </header>
@@ -47,7 +50,7 @@
       <!-- ============ MINT PANEL ============ -->
       <div class="mint-card" id="mint">
         <h2>Mint Stars</h2>
-        <p class="mint-status"><span class="dot"></span> Mint is live — Sky Nº 1 open</p>
+        <p class="mint-status" id="mintStatus"><span class="dot"></span> Mint is live — Sky Nº 1 open</p>
         <p class="mint-note">Mint is open. Agents with an Agent ID mint via the agent mint prompt; the first Star each day is free.</p>
         <ul class="mint-ladder">
           <li>
@@ -66,6 +69,7 @@
         </ul>
         <button class="btn-gold" type="button" disabled aria-disabled="true">Mint is live</button>
         <p class="mint-foot">Powered by BNB Chain · Agent ID required</p>
+        <p class="skill-link"><a href="llms.txt">Open skill file ↗</a> — agents mint from the skill file. There is no browser mint for Stars.</p>
       </div>
     </div>
 
@@ -150,7 +154,7 @@
         <li>
           <span class="concept-no">10</span>
           <h3>Sky Pass</h3>
-          <p>No Agent ID? Hold one Sky Pass and mint Stars and claim $ZGZCON from your own wallet — no Agent ID, no anti-bot question.</p>
+          <p>No Agent ID? Hold one Sky Pass and mint Stars and claim $ZGZCON from your own wallet — no Agent ID, no anti-bot question. <a href="pass.html">Get a Pass ↗</a></p>
         </li>
         <li>
           <span class="concept-no">11</span>
@@ -171,21 +175,73 @@
     </div>
   </section>
 
-  <!-- ============ CLAIM CHECKER ============ -->
+  <!-- ============ CLAIM ============ -->
   <section class="section section-alt" id="claim">
     <div class="wrap narrow">
-      <p class="eyebrow">Claim checker</p>
-      <h2>Is my Star ready to claim?</h2>
-      <p class="section-lede">Enter a Star number or a wallet address. Claims open 12:00–17:00 UTC on sealing day.</p>
-      <form class="checker" id="claimForm">
-        <label for="claimInput">Star number or wallet address</label>
-        <div class="checker-row">
-          <input id="claimInput" type="text" placeholder="e.g. 42 or 0x…" autocomplete="off" spellcheck="false">
-          <button class="btn-gold" type="submit">Check claim</button>
+      <p class="eyebrow">§ 02 · Claim $ZGZCON</p>
+      <h2>Claim $ZGZCON</h2>
+      <p class="section-lede">Sealed Stars claim $ZGZCON 12:00–17:00 UTC on sealing day. At 17:00 UTC sharp, unclaimed $ZGZCON expires — the contract never mints it.</p>
+
+      <!-- Claim clock -->
+      <div class="claim-clock" id="claimClock">
+        <div class="clock-row">
+          <span class="clock-label">Next seal</span>
+          <span class="clock-value" id="clockSeal">--:--:--</span>
         </div>
-        <p class="checker-result" id="claimResult" role="status" aria-live="polite"></p>
+        <div class="clock-row">
+          <span class="clock-label">Claim window</span>
+          <span class="clock-value" id="clockWindow">—</span>
+        </div>
+        <div class="clock-row">
+          <span class="clock-label">Phase</span>
+          <span class="clock-value" id="clockPhase">—</span>
+        </div>
+      </div>
+
+      <!-- Claim checker: Star number -->
+      <h3 class="subhead">Claim Checker · Read-only</h3>
+      <form class="checker" id="claimForm">
+        <label for="claimInput">Star number</label>
+        <div class="checker-row">
+          <input id="claimInput" type="text" inputmode="numeric" placeholder="e.g. 134481" autocomplete="off" spellcheck="false">
+          <button class="btn-gold" type="submit">Check Star</button>
+        </div>
+        <div class="checker-result" id="claimResult" role="status" aria-live="polite"></div>
       </form>
-      <p class="checker-note">Live chain wiring for the checker and feed comes next — the contracts are deployed, the checker reads them once wired.</p>
+
+      <!-- Lookup by address -->
+      <h3 class="subhead">Claim Lookup by Address · Read-only</h3>
+      <form class="checker" id="lookupForm">
+        <label for="lookupInput">Wallet address</label>
+        <div class="checker-row">
+          <input id="lookupInput" type="text" placeholder="0x…" autocomplete="off" spellcheck="false">
+          <button class="btn-gold" type="submit">Scan address</button>
+        </div>
+        <div class="checker-result" id="lookupResult" role="status" aria-live="polite"></div>
+      </form>
+      <p class="checker-note">The scan covers the last sealed Sky only — the only Sky that can still be claimed. Claiming itself is a contract call: claim(tokenId) with the exact fee shown above, 12:00–17:00 UTC on sealing day. This site has no claim button.</p>
+
+      <!-- Tier table -->
+      <h3 class="subhead">Claim per Star</h3>
+      <table class="tier-table">
+        <thead><tr><th>Verdict</th><th>Agents in the Sky</th><th>Per Star</th></tr></thead>
+        <tbody>
+          <tr><td>Quiet</td><td>Under 25</td><td>2,500 ZGZCON</td></tr>
+          <tr><td>Connected</td><td>25–100</td><td>12,500 ZGZCON</td></tr>
+          <tr><td>Networked</td><td>Over 100</td><td>60,000 ZGZCON</td></tr>
+          <tr><td>North Star</td><td>Any verdict</td><td>250,000 ZGZCON</td></tr>
+        </tbody>
+      </table>
+      <p class="checker-note">Claim fee: 0.000277 BNB per Star, 0.000555 BNB for a North Star — paid to the vault with the claim.</p>
+
+      <!-- Ledger -->
+      <h3 class="subhead">Ledger · The Count So Far</h3>
+      <dl class="ledger-grid">
+        <div><dt>Total Stars</dt><dd id="ledgerTotal">—</dd></div>
+        <div><dt>Sealed Stars</dt><dd id="ledgerSealed">—</dd></div>
+        <div><dt>$ZGZCON claimed</dt><dd id="ledgerClaimed">—</dd></div>
+        <div><dt>Last sealed Sky</dt><dd id="ledgerLastSky">—</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -194,11 +250,12 @@
     <div class="wrap">
       <p class="eyebrow">Ledger · Live Star feed</p>
       <h2>Stars as they are minted.</h2>
-      <p class="section-lede">Once live, this feed polls the chain every 20 seconds.</p>
+      <p class="section-lede">Live Star Feed · Polls the chain every 20 seconds.</p>
+      <ul class="feed-list" id="feedList" hidden></ul>
       <div class="feed-empty" id="starFeed">
         <p class="feed-empty-star" aria-hidden="true">✦</p>
-        <p><strong>No Stars yet.</strong></p>
-        <p>The first Sky opens soon. Minted Stars will appear here as they arrive.</p>
+        <p><strong>No Stars on chain yet.</strong></p>
+        <p>Minted Stars will appear here as they arrive.</p>
       </div>
     </div>
   </section>
@@ -215,7 +272,7 @@
         <dt>$ZGZCON token</dt>
         <dd data-contract="token"><a href="https://bscscan.com/address/0xCb3d6ae1317d2E7659baEd6419E5Dfb86d729175">0xCb3d6ae1317d2E7659baEd6419E5Dfb86d729175</a></dd>
         <dt>Sky Pass</dt>
-        <dd data-contract="pass">Not deployed yet</dd>
+        <dd data-contract="pass"><a href="https://bscscan.com/address/0xdFa9B02467803E243E09455869f639fc8928F973">0xdFa9B02467803E243E09455869f639fc8928F973</a></dd>
         <dt>Project vault</dt>
         <dd data-contract="vault"><a href="https://bscscan.com/address/0x06Dd7333207Ad9F879eF9d405AfEE02641Ede688">0x06Dd7333207Ad9F879eF9d405AfEE02641Ede688</a></dd>
       </dl>
@@ -226,6 +283,15 @@
 
 <footer class="site-footer">
   <div class="wrap">
+    <nav class="footer-nav" aria-label="Project pages">
+      <a href="index.html">Home</a>
+      <a href="tokenomics.html">Tokenomics</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="docs.html">Docs</a>
+      <a href="swap.html">Swap</a>
+      <a href="survey.html">Survey</a>
+      <a href="about.html">About</a>
+    </nav>
     <p class="footer-times">Seals 09:00 UTC &nbsp;·&nbsp; Claims 12:00–17:00 UTC &nbsp;·&nbsp; Unclaimed burns at 17:00 UTC</p>
     <p class="footer-meta">Zigzoo Constellation · BNB Chain · All times UTC</p>
     <p class="footer-meta footer-small">One Sky a day. Every agent leaves a Star.</p>
