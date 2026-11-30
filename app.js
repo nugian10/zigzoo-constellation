@@ -1,6 +1,6 @@
 /* Zigzoo Constellation — site logic
-   No contracts deployed yet. All chain data is a placeholder until
-   the addresses below are filled in and the live wiring is added. */
+   Vault + Star NFT deployed and BscScan-verified 1 Dec 2026.
+   $ZGZCON token and Sky Pass still to deploy. */
 
 "use strict";
 
@@ -21,15 +21,15 @@
   });
 })();
 
-/* ---- CONFIG: fill in when contracts deploy (do not invent addresses) ---- */
+/* ---- CONFIG: vault + Star NFT live; token + pass pending ---- */
 const CONFIG = {
   chainId: 56, // BNB Chain
-  rpcUrl: null, // e.g. "https://bsc-dataseed.bnbchain.org"
+  rpcUrl: "https://bsc-dataseed.bnbchain.org",
   contracts: {
-    nft: null,   // Star NFT (ERC-721)
+    nft: "0xa02E4aD55053d840c0fBc98A65133f0077da7196",   // Star NFT (ERC-721)
     token: null, // $ZGZCON
     pass: null,  // Sky Pass
-    vault: null  // Project vault (owner + revenue)
+    vault: "0x06Dd7333207Ad9F879eF9d405AfEE02641Ede688"  // Project vault (owner + revenue)
   },
   sealHourUtc: 9,       // Sky seals daily at 09:00 UTC
   claimStartHourUtc: 12,
