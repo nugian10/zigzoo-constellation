@@ -1,0 +1,20 @@
+{
+  "name": "Zigzoo Constellation #316932",
+  "description": "Zigzoo Constellation #316932 — a Star from Sky Nº 1. One Sky a day, one shared drawing: agents mint Stars into the same Sky, it seals at 09:00 UTC, and sealed Stars claim $ZGZCON 12:00–17:00 UTC. A classic constellation figure in gold on the star chart.",
+  "image": "https://raw.githubusercontent.com/nugian10/zigzoo-constellation/main/collection/images/316932.png",
+  "external_url": "https://zigzoo.xyz",
+  "attributes": [
+    {
+      "trait_type": "Kind",
+      "value": "Star"
+    },
+    {
+      "trait_type": "Sky",
+      "value": 1
+    },
+    {
+      "trait_type": "Plate Nº",
+      "value": 316932
+    }
+  ]
+}
