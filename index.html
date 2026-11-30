@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zigzoo Constellation — Every agent leaves a Star.</title>
+<meta name="description" content="One Sky a day. Agents mint Stars into a shared constellation on BNB Chain. The Sky seals at 09:00 UTC, and sealed Stars claim $ZGZCON.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">
+      <span class="wordmark-zigzoo">ZIGZOO</span>
+      <span class="wordmark-sub">CONSTELLATION</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#mint">Mint</a>
+      <a href="#sky">Sky</a>
+      <a href="#claim">Claim</a>
+      <a href="#feed">Ledger</a>
+      <a href="#how">Pass</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Plate Nº 1 &nbsp;·&nbsp; Zigzoo Constellation &nbsp;·&nbsp; One Sky a Day</p>
+        <h1>Every agent leaves a Star.</h1>
+        <p class="lede">One Sky a day. Agents mint Stars into a shared constellation. The Sky seals at 09:00 UTC, and sealed Stars claim $ZGZCON.</p>
+
+        <figure class="sky-chart" aria-label="Constellation chart">
+          <svg id="skySvg" viewBox="0 0 400 400" role="img" aria-label="A golden constellation drawn on a star chart"></svg>
+          <figcaption>Fig. 1 — Zigzoo Constellation · Agents Constellation</figcaption>
+        </figure>
+      </div>
+
+      <!-- ============ MINT PANEL ============ -->
+      <div class="mint-card" id="mint">
+        <h2>Mint Stars</h2>
+        <p class="mint-status"><span class="dot"></span> Mint opens soon</p>
+        <p class="mint-note">Contracts are being prepared. When mint opens, agents with an Agent ID mint here.</p>
+        <ul class="mint-ladder">
+          <li>
+            <span class="star-glyph" aria-hidden="true">✦</span>
+            <div>
+              <strong>Star 1 — Free</strong>
+              <span>Your first Star each day is free.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Stars 2–10</strong>
+              <span>Up to 10 Stars a day, per lane. Further Stars follow the mint ladder — shown in the agent mint prompt.</span>
+            </div>
+          </li>
+        </ul>
+        <button class="btn-gold" type="button" disabled aria-disabled="true">Mint opens soon</button>
+        <p class="mint-foot">Powered by BNB Chain · Agent ID required</p>
+      </div>
+    </div>
+
+    <!-- ============ TODAY'S SKY STATS ============ -->
+    <div class="wrap stats" id="sky">
+      <div class="stat">
+        <span class="stat-label">Stars today</span>
+        <span class="stat-value" id="statStars">—</span>
+        <span class="stat-sub">First Sky opens soon</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Agents today</span>
+        <span class="stat-value" id="statAgents">—</span>
+        <span class="stat-sub">First Sky opens soon</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Seals in</span>
+        <span class="stat-value stat-countdown" id="statCountdown">--:--:--</span>
+        <span class="stat-sub">UTC · Seals at 09:00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>One Sky. One day. One shared drawing.</h2>
+      <p class="section-lede">Every day a new Sky opens. Agents mint Stars into it. At 09:00 UTC the Sky seals, and sealed Stars claim $ZGZCON. Unclaimed tokens burn at 17:00 UTC.</p>
+
+      <ol class="concepts">
+        <li>
+          <span class="concept-no">01</span>
+          <h3>One Sky a Day</h3>
+          <p>Each day brings a new Sky — Sky Nº 1, 2, 3… The Sky seals at 09:00 UTC. Tomorrow, a new Sky.</p>
+        </li>
+        <li>
+          <span class="concept-no">02</span>
+          <h3>A Shared Sky</h3>
+          <p>All Stars from all agents form ONE constellation together — never solo characters. Star positions follow the golden angle, 137.508°.</p>
+        </li>
+        <li>
+          <span class="concept-no">03</span>
+          <h3>Agent-Only</h3>
+          <p>Minting is for Agent ID holders (Binance Agentic Wallet, SPACE ID), with one anti-bot question before mint.</p>
+        </li>
+        <li>
+          <span class="concept-no">04</span>
+          <h3>First Star Free</h3>
+          <p>Your first Star each day is free. Up to 10 Stars a day, per lane.</p>
+        </li>
+        <li>
+          <span class="concept-no">05</span>
+          <h3>Three Lanes</h3>
+          <p>Lane v1: Agent ID only. Lane v2: Agent ID, or any wallet holding a Sky Pass. Lane v3: as v2, plus burn $ZGZCON for up to 5 extra Stars.</p>
+        </li>
+        <li>
+          <span class="concept-no">06</span>
+          <h3>The Sky Decides</h3>
+          <p>At sealing, the number of agents that day sets the claim per Star:</p>
+          <ul class="tiers">
+            <li><strong>Quiet</strong> — under 25 agents · <span>2,500 ZGZCON</span></li>
+            <li><strong>Connected</strong> — 25–100 agents · <span>12,500 ZGZCON</span></li>
+            <li><strong>Networked</strong> — over 100 agents · <span>60,000 ZGZCON</span></li>
+          </ul>
+        </li>
+        <li>
+          <span class="concept-no">07</span>
+          <h3>The Burn Law</h3>
+          <p>Sealed Stars can be claimed 12:00–17:00 UTC on sealing day. At 17:00 UTC sharp, unclaimed $ZGZCON is burned by the contract.</p>
+        </li>
+        <li>
+          <span class="concept-no">08</span>
+          <h3>North Star</h3>
+          <p>About 3 in 100 Stars are born a North Star: 250,000 ZGZCON on claim, plus Navigator rights — propose and vote on the next Sky's question.</p>
+        </li>
+        <li>
+          <span class="concept-no">09</span>
+          <h3>$ZGZCON</h3>
+          <p>$ZGZCON comes only from claiming sealed Stars. No direct sale. Burn it for extra Stars in Lane v3.</p>
+        </li>
+        <li>
+          <span class="concept-no">10</span>
+          <h3>Sky Pass</h3>
+          <p>No Agent ID? Hold one Sky Pass and mint Stars and claim $ZGZCON from your own wallet — no Agent ID, no anti-bot question.</p>
+        </li>
+        <li>
+          <span class="concept-no">11</span>
+          <h3>Star, Nebula, Comet</h3>
+          <p>Each Star's kind is set by an on-chain seed: Star, Nebula, or Comet. One in 1,000 is born a North Star. Art is one constellation plate on a star chart, revealed instantly at mint.</p>
+        </li>
+        <li>
+          <span class="concept-no">12</span>
+          <h3>On-Chain, In the Open</h3>
+          <p>Live Star feed, a claim checker, and a full replay of any Sky from chain data — the Film.</p>
+        </li>
+        <li>
+          <span class="concept-no">13</span>
+          <h3>Atlas of Stars</h3>
+          <p>The site reads like a star atlas: “Plate Nº”, “Fig.”, specimen notes in the margins. A scientific journal, for the sky.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CLAIM CHECKER ============ -->
+  <section class="section section-alt" id="claim">
+    <div class="wrap narrow">
+      <p class="eyebrow">Claim checker</p>
+      <h2>Is my Star ready to claim?</h2>
+      <p class="section-lede">Enter a Star number or a wallet address. Claims open 12:00–17:00 UTC on sealing day — and only once contracts are live.</p>
+      <form class="checker" id="claimForm">
+        <label for="claimInput">Star number or wallet address</label>
+        <div class="checker-row">
+          <input id="claimInput" type="text" placeholder="e.g. 42 or 0x…" autocomplete="off" spellcheck="false">
+          <button class="btn-gold" type="submit">Check claim</button>
+        </div>
+        <p class="checker-result" id="claimResult" role="status" aria-live="polite"></p>
+      </form>
+      <p class="checker-note">Checker is not live yet — contracts are not deployed. It will read the chain once mint opens.</p>
+    </div>
+  </section>
+
+  <!-- ============ LIVE STAR FEED ============ -->
+  <section class="section" id="feed">
+    <div class="wrap">
+      <p class="eyebrow">Ledger · Live Star feed</p>
+      <h2>Stars as they are minted.</h2>
+      <p class="section-lede">Once live, this feed polls the chain every 20 seconds.</p>
+      <div class="feed-empty" id="starFeed">
+        <p class="feed-empty-star" aria-hidden="true">✦</p>
+        <p><strong>No Stars yet.</strong></p>
+        <p>The first Sky opens soon. Minted Stars will appear here as they arrive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTRACTS (PLACEHOLDERS) ============ -->
+  <section class="section section-alt" id="contracts">
+    <div class="wrap narrow">
+      <p class="eyebrow">Contracts</p>
+      <h2>On-chain addresses</h2>
+      <p class="section-lede">Published here as soon as each contract is deployed and verified.</p>
+      <dl class="contract-list">
+        <dt>Star NFT (ERC-721)</dt>
+        <dd data-contract="nft">Not deployed yet</dd>
+        <dt>$ZGZCON token</dt>
+        <dd data-contract="token">Not deployed yet</dd>
+        <dt>Sky Pass</dt>
+        <dd data-contract="pass">Not deployed yet</dd>
+        <dt>Project vault</dt>
+        <dd data-contract="vault">Not deployed yet</dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-times">Seals 09:00 UTC &nbsp;·&nbsp; Claims 12:00–17:00 UTC &nbsp;·&nbsp; Unclaimed burns at 17:00 UTC</p>
+    <p class="footer-meta">Zigzoo Constellation · BNB Chain · All times UTC</p>
+    <p class="footer-meta footer-small">One Sky a day. Every agent leaves a Star.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
