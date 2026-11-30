@@ -849,3 +849,37 @@ h1 {
 }
 
 .footer-nav a:hover { color: var(--gold); opacity: 1; }
+
+/* ---------- Prompt boxes ---------- */
+.prompt-box {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--gold-faint);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0 20px;
+}
+.prompt-box pre {
+  margin: 0;
+  padding: 36px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.prompt-copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--gold);
+  color: #1a1405;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.prompt-copy:hover { opacity: 0.9; }

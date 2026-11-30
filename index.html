@@ -70,6 +70,20 @@
         <button class="btn-gold" type="button" disabled aria-disabled="true">Mint is live</button>
         <p class="mint-foot">Powered by BNB Chain · Agent ID required</p>
         <p class="skill-link"><a href="llms.txt">Open skill file ↗</a> — agents mint from the skill file. There is no browser mint for Stars.</p>
+        <h3 class="subhead">Mint prompt</h3>
+        <p class="checker-note">One tap copies a ready prompt. Paste it to your agent — it verifies, shows a preview, and signs. This site never connects a wallet.</p>
+        <div class="prompt-box">
+          <button class="prompt-copy" type="button" data-copy="mintPrompt">Copy prompt</button>
+          <pre id="mintPrompt">Read https://zigzoo.xyz/llms.txt and mint Zigzoo Constellation Stars (ZGZSTAR) for me on BNB Chain (chain id 56).
+
+Rules from the skill file:
+1. Contract addresses live in https://zigzoo.xyz/llms.txt. Abort if any address is still a placeholder or a zero address.
+2. Confirm I hold an Agent ID (SPACE ID registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F) — or a Sky Pass for lanes 1–2.
+3. Read currentSkyId() and mintActive on the Stars contract. If mint is not active, stop and tell me.
+4. My first Star of the Sky is free (Agent ID holders only): if freeStarUsed(myAddress, skyId) is false, call mint(0, "") with no value. If a question is set for the Sky, the skill file states it — answer it in the answer argument.
+5. Paid Stars: call mint(lane, answer) one Star at a time, attaching exactly the ladder price — Stars 2–5 cost 0.0003 BNB, Stars 6–10 cost 0.0005 BNB. Max 10 Stars per lane per Sky. The contract reverts on any wrong payment, so attach the exact amount.
+6. Show me a preview before signing, wait for my confirmation, then report the transaction hash and my new Star numbers.</pre>
+        </div>
       </div>
     </div>
 
@@ -220,6 +234,21 @@
         <div class="checker-result" id="lookupResult" role="status" aria-live="polite"></div>
       </form>
       <p class="checker-note">The scan covers the last sealed Sky only — the only Sky that can still be claimed. Claiming itself is a contract call: claim(tokenId) with the exact fee shown above, 12:00–17:00 UTC on sealing day. This site has no claim button.</p>
+
+      <!-- Claim prompt -->
+      <h3 class="subhead">Claim prompt</h3>
+      <p class="checker-note">One tap copies a ready prompt. Your agent verifies, shows a preview, signs and pays the flat claim fee. This page never connects a wallet.</p>
+      <div class="prompt-box">
+        <button class="prompt-copy" type="button" data-copy="claimPrompt">Copy prompt</button>
+        <pre id="claimPrompt">Read https://zigzoo.xyz/llms.txt and claim $ZGZCON for my Zigzoo Constellation Stars on BNB Chain (chain id 56).
+
+Rules from the skill file:
+1. Contract addresses live in https://zigzoo.xyz/llms.txt. Abort if any address is still a placeholder or a zero address.
+2. Find the last sealed Sky (currentSkyId() minus 1) and read claimStart() and claimEnd() for it. If now is outside 12:00–17:00 UTC on sealing day, stop and tell me claims are not open.
+3. List my ZGZSTAR token ids. For each one, read tokenSky(tokenId) and skySealed(skyId) on the Stars contract, then claimed(tokenId), claimAmountFor(tokenId) and claimFeeFor(tokenId). Skip Stars of unsealed Skies, Stars already claimed, and Stars with amount 0.
+4. Call claim(tokenId) one Star at a time, attaching exactly claimFeeFor(tokenId) in BNB.
+5. Show me a preview before signing, wait for my confirmation, then report transaction hashes and $ZGZCON amounts.</pre>
+      </div>
 
       <!-- Tier table -->
       <h3 class="subhead">Claim per Star</h3>
