@@ -96,6 +96,54 @@ a { color: var(--gold); }
 
 .site-nav a:hover { color: var(--gold); opacity: 1; }
 
+/* Hamburger (mobile only): the 5 nav links do not fit beside the
+   wordmark on a phone, so they collapse into a dropdown panel. */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--gold-faint);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+
+@media (max-width: 719px) {
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 14px;
+    background: rgba(7, 11, 22, 0.98);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav.open { display: flex; }
+
+  .site-nav a {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+  }
+
+  .site-nav a:first-child { border-top: none; }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -122,7 +170,7 @@ a { color: var(--gold); }
 h1 {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(42px, 10vw, 72px);
+  font-size: clamp(36px, 10vw, 72px);
   line-height: 1.05;
   margin: 0 0 16px;
   color: var(--ink);
@@ -495,6 +543,7 @@ h1 {
 /* ---------- Larger screens ---------- */
 
 @media (min-width: 720px) {
+  .nav-toggle { display: none; }
   .hero-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
   .stats { grid-template-columns: repeat(3, 1fr); }
   .concepts { grid-template-columns: repeat(2, 1fr); }

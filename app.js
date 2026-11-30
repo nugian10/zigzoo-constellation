@@ -4,6 +4,23 @@
 
 "use strict";
 
+/* ---- Mobile nav toggle (hamburger) ---- */
+(function mobileNav() {
+  const btn = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("siteNav");
+  if (!btn || !nav) return;
+  btn.addEventListener("click", function () {
+    const open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") {
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+})();
+
 /* ---- CONFIG: fill in when contracts deploy (do not invent addresses) ---- */
 const CONFIG = {
   chainId: 56, // BNB Chain
