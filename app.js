@@ -122,6 +122,52 @@ const CONFIG = {
   setInterval(tick, 1000);
 })();
 
+/* ---- Live Sky stats (Stars today / Agents today, read from the chain) ---- */
+(function liveStats() {
+  const starsNode = document.getElementById("statStars");
+  const agentsNode = document.getElementById("statAgents");
+  const starsSub = document.getElementById("statStarsSub");
+  const agentsSub = document.getElementById("statAgentsSub");
+  if (!starsNode || !agentsNode) return;
+
+  var SEL_SKY = "0x52faf200";          // currentSkyId()
+  var SEL_MINTS = "0x69b79f9e";        // skyMintCount(uint256)
+  var SEL_AGENTS = "0xdbfd51bc";       // skyAgentCount(uint256)
+
+  function argUint(n) {
+    return ("00000000000000000000000000000000000000000000000000000000" + n.toString(16)).slice(-64);
+  }
+
+  function call(data) {
+    return fetch(CONFIG.rpcUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call",
+        params: [{ to: CONFIG.contracts.nft, data: data }, "latest"] })
+    }).then(function (r) { return r.json(); })
+      .then(function (j) { return j.result ? parseInt(j.result, 16) : null; });
+  }
+
+  function refresh() {
+    call(SEL_SKY).then(function (sky) {
+      if (sky === null) return;
+      call(SEL_MINTS + argUint(sky)).then(function (mints) {
+        if (mints === null) return;
+        starsNode.textContent = String(mints);
+        if (starsSub) starsSub.textContent = "Sky Nº " + sky + " · live";
+      });
+      call(SEL_AGENTS + argUint(sky)).then(function (agents) {
+        if (agents === null) return;
+        agentsNode.textContent = String(agents);
+        if (agentsSub) agentsSub.textContent = "Sky Nº " + sky + " · live";
+      });
+    }).catch(function () { /* keep the placeholder on RPC failure */ });
+  }
+
+  refresh();
+  setInterval(refresh, CONFIG.feedPollMs);
+})();
+
 /* ---- Claim checker (placeholder until contracts are live) ---- */
 (function claimChecker() {
   const form = document.getElementById("claimForm");
